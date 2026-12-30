@@ -22,12 +22,17 @@ snilloc-store/
 │   ├── app/             # App root, ErrorBoundary, router configuration
 │   ├── components/
 │   │   ├── layout/      # StoreHeader, StoreFooter, RootLayout
-│   │   └── ui/          # Reusable UI primitives (Button, Container, PagePlaceholder)
+│   │   └── ui/          # Reusable UI primitives (Button, FormField, Alert, Spinner, etc.)
+│   ├── features/
+│   │   └── auth/        # AuthContext, authService, validation, ProtectedRoute, AdminRoute
 │   ├── lib/             # Store config, currency formatters, Supabase client
-│   ├── pages/           # Route-level pages (HomePage, NotFoundPage)
+│   ├── pages/           # Route-level pages (Home, Auth, Account, NotFound)
 │   ├── test/            # Vitest setup
 │   ├── index.css        # Tailwind v4 entry and design tokens
 │   └── main.jsx         # Application entry point
+├── supabase/
+│   ├── migrations/      # Ordered SQL schema, triggers, RLS, and Storage policies
+│   └── README.md        # Supabase setup & first-admin guide
 ├── .env.example         # Public VITE_* environment variable template
 ├── eslint.config.js     # ESLint flat config
 ├── vercel.json          # Vercel SPA rewrite rules
@@ -73,7 +78,7 @@ cp .env.example .env
 
 - [x] **Phase 0:** Requirements analysis, architecture, and sprint plan
 - [x] **Phase 1:** Project foundation, tooling, layout shell, routing, tests, and README
-- [ ] **Phase 2:** Database schema, RLS policies, Storage setup, and Supabase Auth
+- [x] **Phase 2:** Database schema, RLS policies, Storage setup, and Supabase Auth
 - [ ] **Phase 3:** Admin catalog & inventory management
 - [ ] **Phase 4:** Public storefront, search, filters, and product details
 - [ ] **Phase 5:** Shopping cart & checkout preparation

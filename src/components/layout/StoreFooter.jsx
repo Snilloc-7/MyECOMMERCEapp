@@ -54,8 +54,8 @@ export function StoreFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/admin" className="hover:text-brand-700">
-                  Admin Portal
+                <Link to="/account" className="hover:text-brand-700">
+                  My Account
                 </Link>
               </li>
             </ul>

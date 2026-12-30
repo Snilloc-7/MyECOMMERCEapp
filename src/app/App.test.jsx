@@ -1,11 +1,29 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
+import { AuthContext } from '@/features/auth/authContextInstance';
 import { routeConfig } from './router';
 
-function renderAt(initialEntries = ['/']) {
+const unauthenticatedAuth = {
+  session: null,
+  user: null,
+  profile: null,
+  isAuthenticated: false,
+  isAdmin: false,
+  isConfigured: true,
+  loading: false,
+  authError: '',
+  refreshProfile: vi.fn(),
+  signOut: vi.fn(),
+};
+
+function renderAt(initialEntries = ['/'], authValue = unauthenticatedAuth) {
   const memoryRouter = createMemoryRouter(routeConfig, { initialEntries });
-  return render(<RouterProvider router={memoryRouter} />);
+  return render(
+    <AuthContext.Provider value={authValue}>
+      <RouterProvider router={memoryRouter} />
+    </AuthContext.Provider>,
+  );
 }
 
 describe('App routing shell', () => {
@@ -21,6 +39,11 @@ describe('App routing shell', () => {
 
     await user.click(screen.getByRole('link', { name: /^explore shop$/i }));
     expect(screen.getByRole('heading', { name: /product catalog/i })).toBeInTheDocument();
+  });
+
+  it('redirects unauthenticated /checkout visitors to sign in', () => {
+    renderAt(['/checkout']);
+    expect(screen.getByRole('heading', { name: /sign in to snilloc store/i })).toBeInTheDocument();
   });
 
   it('renders the 404 page for unknown routes', () => {

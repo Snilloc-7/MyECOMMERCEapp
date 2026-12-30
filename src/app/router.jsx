@@ -1,8 +1,15 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { RootLayout } from '@/components/layout/RootLayout';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { AdminRoute } from '@/features/auth/AdminRoute';
+import { ProtectedRoute } from '@/features/auth/ProtectedRoute';
+import { AccountPage } from '@/pages/AccountPage';
+import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage';
 import { HomePage } from '@/pages/HomePage';
+import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { RegisterPage } from '@/pages/RegisterPage';
+import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 
 export const routeConfig = [
   {
@@ -31,43 +38,51 @@ export const routeConfig = [
         ),
       },
       {
+        path: 'checkout',
+        element: (
+          <ProtectedRoute>
+            <PagePlaceholder
+              phase="Phase 5 & 6"
+              title="Secure Checkout"
+              description="Authenticated checkout with shipping details and server-verified Paystack payment processing."
+            />
+          </ProtectedRoute>
+        ),
+      },
+      {
         path: 'orders',
         element: (
-          <PagePlaceholder
-            phase="Phase 7"
-            title="Order Tracking"
-            description="Track order status from payment confirmation through fulfillment and delivery with complete order receipts."
-          />
+          <ProtectedRoute>
+            <PagePlaceholder
+              phase="Phase 7"
+              title="Order Tracking"
+              description="Track order status from payment confirmation through fulfillment and delivery with complete order receipts."
+            />
+          </ProtectedRoute>
         ),
       },
       {
-        path: 'login',
+        path: 'account',
         element: (
-          <PagePlaceholder
-            phase="Phase 2"
-            title="Sign In"
-            description="Customer and administrator authentication powered by Supabase Auth."
-          />
+          <ProtectedRoute>
+            <AccountPage />
+          </ProtectedRoute>
         ),
       },
-      {
-        path: 'register',
-        element: (
-          <PagePlaceholder
-            phase="Phase 2"
-            title="Create Account"
-            description="Register a Snilloc Store account to manage addresses, checkout faster, and track your orders."
-          />
-        ),
-      },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'register', element: <RegisterPage /> },
+      { path: 'forgot-password', element: <ForgotPasswordPage /> },
+      { path: 'reset-password', element: <ResetPasswordPage /> },
       {
         path: 'admin',
         element: (
-          <PagePlaceholder
-            phase="Phase 3 & 8"
-            title="Admin Dashboard"
-            description="Role-protected dashboard for managing products, categories, inventory, orders, customers, and sales analytics."
-          />
+          <AdminRoute>
+            <PagePlaceholder
+              phase="Phase 3 & 8"
+              title="Admin Dashboard"
+              description="Role-protected dashboard for managing products, categories, inventory, orders, customers, and sales analytics."
+            />
+          </AdminRoute>
         ),
       },
       { path: '*', element: <NotFoundPage /> },
