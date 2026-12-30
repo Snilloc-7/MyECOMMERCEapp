@@ -63,3 +63,14 @@ select id, email, coalesce(raw_user_meta_data ->> 'full_name', ''), 'customer'
 from auth.users
 on conflict (id) do nothing;
 ```
+
+## 6. Run Phase 3 Database Migration (Catalog & Inventory)
+
+1. In Supabase Dashboard → **SQL Editor** → **New query**.
+2. Paste the contents of [`supabase/migrations/20261230000002_phase3_catalog_inventory.sql`](./migrations/20261230000002_phase3_catalog_inventory.sql) and click **Run**.
+3. *(Optional dev data)* Paste and run [`supabase/seed_sample_catalog.sql`](./seed_sample_catalog.sql) to insert 4 sample categories and 4 standalone products priced in GHS (pesewas).
+
+This creates:
+- `public.categories`, `public.products`, `public.product_images`, `public.inventory_logs`
+- `public.adjust_product_stock(...)` atomic RPC (admin-only, locks row, prevents negative stock, writes audit log)
+- Strict RLS policies (public reads active catalog only; admins manage everything; inventory logs are append-only)

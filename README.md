@@ -34,11 +34,12 @@ snilloc-store/
 │   ├── app/             # App root, ErrorBoundary, router configuration
 │   ├── components/
 │   │   ├── layout/      # StoreHeader, StoreFooter, RootLayout
-│   │   └── ui/          # Reusable UI primitives (Button, FormField, Alert, Spinner, Container, PagePlaceholder)
+│   │   └── ui/          # Button, FormField, SelectField, TextareaField, Badge, Modal, Alert, Spinner, EmptyState
 │   ├── features/
+│   │   ├── admin/       # AdminLayout, catalogService, catalogUtils, ProductImageManager, ConfirmDeleteModal
 │   │   └── auth/        # AuthContext, authService, validation, AuthCard, ProtectedRoute, AdminRoute
 │   ├── lib/             # Store config, GHS formatters, Supabase client (with secret-key guardrail)
-│   ├── pages/           # Home, Login, Register, ForgotPassword, ResetPassword, Account, NotFound
+│   ├── pages/           # Home, Auth, Account, NotFound, and admin/ (Overview, Products, Categories, Inventory)
 │   ├── test/            # Vitest setup
 │   ├── index.css        # Tailwind v4 entry and design tokens
 │   └── main.jsx         # Application entry point
@@ -65,7 +66,10 @@ snilloc-store/
 | `/account` | Authenticated (`ProtectedRoute`) | Implemented (Phase 2 — profile view/edit) |
 | `/checkout` | Authenticated (`ProtectedRoute`) | Placeholder (Phase 5 & 6) |
 | `/orders` | Authenticated (`ProtectedRoute`) | Placeholder (Phase 7) |
-| `/admin` | Admin only (`AdminRoute`) | Placeholder (Phase 3 & 8) |
+| `/admin` | Admin only (`AdminRoute`) | Implemented (Phase 3 — catalog overview & low-stock alerts) |
+| `/admin/products` | Admin only (`AdminRoute`) | Implemented (Phase 3 — CRUD, GHS pricing, Storage image manager) |
+| `/admin/categories` | Admin only (`AdminRoute`) | Implemented (Phase 3 — CRUD, auto-slug, sort order) |
+| `/admin/inventory` | Admin only (`AdminRoute`) | Implemented (Phase 3 — atomic stock adjustments & audit logs) |
 | `*` | Public | Implemented (404 Not Found page) |
 
 ## Getting Started
@@ -127,18 +131,18 @@ Follow [`supabase/README.md`](supabase/README.md) to:
 
 ## Current Status & Verification
 
-- **Completed through Phase 2** *(awaiting final sign-off before Phase 3)*
+- **Completed through Phase 3** *(awaiting live verification & sign-off before Phase 4)*
   - `npm run lint` — **0 errors, 0 warnings**
-  - `npm run test:run` — **6 test files, 23 tests passing** (tests are decoupled from local `.env`)
+  - `npm run test:run` — **10 test files, 34 tests passing** (tests are decoupled from local `.env`)
   - `npm run build` — **passing** (`dist/`)
-  - Live Supabase Auth and `public.profiles` schema connected and verified locally
+  - Live Supabase Auth and `public.profiles` verified locally; run Phase 3 SQL migration before testing `/admin`
 
 ## Development Roadmap (Agile Phases)
 
 - [x] **Phase 0:** Requirements analysis, architecture, and sprint plan
 - [x] **Phase 1:** Project foundation, tooling, layout shell, routing, tests, and README
 - [x] **Phase 2:** Database schema (`profiles`, `addresses`), RLS policies, `product-images` Storage bucket, and Supabase Auth
-- [ ] **Phase 3:** Admin catalog & inventory management
+- [x] **Phase 3:** Admin catalog & inventory management (`categories`, `products`, `product_images`, `inventory_logs`, Storage uploads)
 - [ ] **Phase 4:** Public storefront, search, filters, and product details
 - [ ] **Phase 5:** Shopping cart & checkout preparation
 - [ ] **Phase 6:** Paystack payments & order creation (Supabase Edge Functions)

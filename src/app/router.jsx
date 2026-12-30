@@ -1,9 +1,14 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { RootLayout } from '@/components/layout/RootLayout';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { AdminLayout } from '@/features/admin/components/AdminLayout';
 import { AdminRoute } from '@/features/auth/AdminRoute';
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute';
 import { AccountPage } from '@/pages/AccountPage';
+import { AdminCategoriesPage } from '@/pages/admin/AdminCategoriesPage';
+import { AdminInventoryPage } from '@/pages/admin/AdminInventoryPage';
+import { AdminOverviewPage } from '@/pages/admin/AdminOverviewPage';
+import { AdminProductsPage } from '@/pages/admin/AdminProductsPage';
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage';
 import { HomePage } from '@/pages/HomePage';
 import { LoginPage } from '@/pages/LoginPage';
@@ -77,13 +82,15 @@ export const routeConfig = [
         path: 'admin',
         element: (
           <AdminRoute>
-            <PagePlaceholder
-              phase="Phase 3 & 8"
-              title="Admin Dashboard"
-              description="Role-protected dashboard for managing products, categories, inventory, orders, customers, and sales analytics."
-            />
+            <AdminLayout />
           </AdminRoute>
         ),
+        children: [
+          { index: true, element: <AdminOverviewPage /> },
+          { path: 'products', element: <AdminProductsPage /> },
+          { path: 'categories', element: <AdminCategoriesPage /> },
+          { path: 'inventory', element: <AdminInventoryPage /> },
+        ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],
